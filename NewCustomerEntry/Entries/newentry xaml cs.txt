@@ -1,0 +1,124 @@
+namespace IRISElementsBookkeeping.Views;
+
+public partial class NewEntry : Grid
+{
+	public NewEntry()
+	{
+		InitializeComponent();
+	}
+
+    #region Bindable properties
+
+    public static readonly BindableProperty TextProperty = BindableProperty.Create(
+         propertyName: nameof(Text),
+         returnType: typeof(string),
+         declaringType: typeof(NewEntry),
+         defaultValue: null,
+         defaultBindingMode: BindingMode.TwoWay);
+
+    public string Text
+    {
+        get => (string)GetValue(TextProperty);
+        set { SetValue(TextProperty, value); }
+    }
+
+    public static readonly BindableProperty KeyboardProperty = BindableProperty.Create(
+    propertyName: nameof(Keyboard),
+    returnType: typeof(Keyboard),
+    declaringType: typeof(NewEntry),
+    defaultValue: Keyboard.Default,
+    defaultBindingMode: BindingMode.OneWay);
+
+    public Keyboard Keyboard
+    {
+        get => (Keyboard)GetValue(KeyboardProperty);
+        set { SetValue(KeyboardProperty, value); }
+    }
+
+
+    public static readonly BindableProperty PlaceholderProperty = BindableProperty.Create(
+      propertyName: nameof(Placeholder),
+      returnType: typeof(string),
+      declaringType: typeof(NewEntry),
+      defaultValue: null,
+      defaultBindingMode: BindingMode.OneWay);
+
+    public string Placeholder
+    {
+        get => (string)GetValue(PlaceholderProperty);
+        set { SetValue(PlaceholderProperty, value); }
+    }
+
+    public static readonly BindableProperty ValidateTextProperty = BindableProperty.Create(
+      propertyName: nameof(ValidateText),
+      returnType: typeof(bool),
+      declaringType: typeof(NewEntry),
+      defaultValue: false, // Default to no validation
+      defaultBindingMode: BindingMode.OneWay);
+
+    public bool ValidateText
+    {
+        get => (bool)GetValue(ValidateTextProperty);
+        set { SetValue(ValidateTextProperty, value); }
+    }
+    #endregion
+
+
+    #region Functions
+
+    private bool PerformValidation()
+    {
+        if (ValidateText && string.IsNullOrWhiteSpace(Text))
+        {
+           lblPlaceholder.TextColor = Colors.Red;
+            entryframe.BorderColor = Colors.Red;
+            return false;
+        }
+        else
+        {
+            entryframe.BorderColor = Colors.Gray;
+            return true;
+        }
+    }
+
+    private void txtEntry_Focused(object sender, FocusEventArgs e)
+    {
+
+        lblPlaceholder.FontSize = 11;
+        lblPlaceholder.Margin = 0;
+        lblPlaceholder.HeightRequest = 30;
+        lblPlaceholder.TextColor = Colors.Blue;
+        entryframe.BorderColor = Colors.Blue;
+        
+        lblPlaceholder.TranslateTo(4, -20, 83, easing: Easing.Linear);
+
+    }
+
+    private void txtEntry_Unfocused(object sender, FocusEventArgs e)
+    {
+        bool isValid = PerformValidation();
+
+        if (isValid)
+        {
+            if (!string.IsNullOrWhiteSpace(Text))
+            {
+                lblPlaceholder.FontSize = 11;
+                lblPlaceholder.TextColor = Colors.Gray;
+                entryframe.BorderColor = Colors.Gray;
+                lblPlaceholder.TranslateTo(3, -24, 80, easing: Easing.Linear);
+            }
+            else
+            {
+                lblPlaceholder.FontSize = 15;
+                lblPlaceholder.TextColor = Colors.Gray;
+                entryframe.BorderColor = Colors.Gray;
+                lblPlaceholder.Margin = new Thickness(10, 0, 10, 0);
+                lblPlaceholder.TranslateTo(0, 0, 80, easing: Easing.Linear);
+            }
+        }
+    }
+
+
+    #endregion
+
+}

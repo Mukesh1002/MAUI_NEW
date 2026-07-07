@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Samples.SignatureView.SignatureView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:freakyControls="clr-namespace:Maui.FreakyControls;assembly=Maui.FreakyControls"
+    xmlns:samples="clr-namespace:Samples.SignatureView"
+    Title="SignatureView"
+    x:DataType="samples:SignatureViewModel">
+    <Grid Padding="5" RowDefinitions="*, Auto">
+        <freakyControls:FreakySignaturePadView
+            x:Name="svgPad"
+            Grid.Row="0"
+            ClearHeightRequest="50"
+            ClearWidthRequest="50"
+            SignatureUnderlineWidth="1"
+            StrokeColor="Black"
+            StrokeCompleted="FreakySignaturePadView_StrokeCompleted"
+            StrokeWidth="5" />
+        <Button
+            Grid.Row="1"
+            Command="{Binding ConversionCommand}"
+            Text="Convert to Image" />
+    </Grid>
+</ContentPage>

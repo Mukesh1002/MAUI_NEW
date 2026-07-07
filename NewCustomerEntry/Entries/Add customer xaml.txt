@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="IRISElementsBookkeeping.Views.AddCustomer"
+             xmlns:Entries="clr-namespace:IRISElementsBookkeeping.Views"
+             Title="AddCustomer">
+    <ScrollView>
+        <AbsoluteLayout  >
+            <!-- Main Grid Layout -->
+            <VerticalStackLayout  AbsoluteLayout.LayoutBounds="0,0,1,AutoSize"
+                                  AbsoluteLayout.LayoutFlags="WidthProportional" >
+            <Grid Padding="25" ColumnDefinitions=".1*, .9*" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto,Auto,Auto,Auto" RowSpacing="15"
+                 >
+                    
+
+                        <Entries:NewEntry x:Name="CustomerName" Grid.Row="0" Grid.Column="1" Placeholder="Customer name" WidthRequest="292"  ValidateText="True" />
+                    <Entries:NewEntry x:Name="FirstName" Grid.Row="1" Grid.Column="1" Placeholder="First name" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="LastName" Grid.Row="2" Grid.Column="1" Placeholder="Last name" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="Mobile" Grid.Row="3" Grid.Column="1" Placeholder="Mobile" WidthRequest="292" Keyboard="Numeric"/>
+                    <Entries:NewEntry x:Name="Telephone" Grid.Row="4" Grid.Column="1" Placeholder="Telephone" WidthRequest="292" Keyboard="Numeric" />
+                    <Entries:NewEntry x:Name="Email" Grid.Row="5" Grid.Column="1" Placeholder="Email" WidthRequest="292" Keyboard="Email" />
+
+                    <HorizontalStackLayout Grid.Row="6" Grid.Column="1" Margin="8,0,0,0">
+                        <Entries:NewEntry x:Name="PostCode" Placeholder="Post code" WidthRequest="168" />
+                        <Label Text="Find Address" FontAttributes="Bold" Margin="20,0,0,0" 
+                               VerticalOptions="Center" HorizontalOptions="Center" TextColor="#1B69B9">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <Entries:NewEntry x:Name="AddressLine1" Grid.Row="7" Grid.Column="1" Placeholder="Address line 1" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="AddressLine2" Grid.Row="8" Grid.Column="1" Placeholder="Address line 2" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="AddressLine3" Grid.Row="9" Grid.Column="1" Placeholder="Address line 3" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="CityTown" Grid.Row="10" Grid.Column="1" Placeholder="City/Town" WidthRequest="292" />
+                    <Entries:NewEntry x:Name="Country" Grid.Row="11" Grid.Column="1" Placeholder="Country" WidthRequest="292" />
+
+                    <Image Source="user" Grid.Column="0" Grid.Row="0" HeightRequest="20"/>
+                    <Image Source="smartphone" Grid.Column="0" Grid.Row="3" HeightRequest="20"/>
+                    <Image Source="phone" Grid.Column="0" Grid.Row="4" HeightRequest="20"/>
+                    <Image Source="mail" Grid.Column="0" Grid.Row="5" HeightRequest="20"/>
+                    <Image Source="location" Grid.Column="0" Grid.Row="6" HeightRequest="20"/>
+
+            </Grid>
+
+                <Button Text="Save" WidthRequest="345" BackgroundColor="#1B69B9" Margin="0,0,0,20"/>
+              
+            </VerticalStackLayout>
+            
+            
+            
+            
+            
+            <AbsoluteLayout  IsVisible="True"
+                            AbsoluteLayout.LayoutBounds="0.3,0.6,AutoSize,AutoSize" 
+                            AbsoluteLayout.LayoutFlags="XProportional, YProportional">
+                <Frame WidthRequest="168" HeightRequest="100">
+                    <ScrollView>
+                <CollectionView>
+                    
+                </CollectionView>
+                    </ScrollView>
+                </Frame>
+            </AbsoluteLayout>
+
+
+            
+        </AbsoluteLayout>
+    </ScrollView>
+</ContentPage>

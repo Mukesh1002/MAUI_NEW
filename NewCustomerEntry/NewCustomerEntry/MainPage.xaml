@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:Entries="clr-namespace:NewCustomerEntry.Customer"
+             xmlns:sf="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             xmlns:ur="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             x:Class="NewCustomerEntry.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="85"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a race car number eight" />
+
+            <Entries:EntryControl Placeholder="CODE BASED"/>
+
+
+            <sf:SfTextInputLayout Hint="SYNCFUSION" WidthRequest="300" HeightRequest="80" ContainerType="Outlined" OutlineCornerRadius="10" ContainerBackground="White">
+                <Entry/>
+            </sf:SfTextInputLayout>
+
+
+            <ur:TextField Title="URANIUM UI"/>
+
+
+
+        </VerticalStackLayout>
+
+       
+    </ScrollView>
+
+</ContentPage>

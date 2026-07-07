@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MVVM.MVVM.Views.PersonView"
+             Title="PersonView">
+    <ScrollView>
+        <StackLayout VerticalOptions="Center">
+            <Label 
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Text="{Binding person.Name}"
+                FontAttributes="Bold"
+                FontSize="Title" />
+            <Label 
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Text="{Binding employee.EmpName}"
+                FontAttributes="Bold"
+                FontSize="Title" />
+
+            <Slider Value="{Binding person.Age}" Minimum="0" Maximum="100" />
+
+
+            <FlexLayout Direction="Column" BindableLayout.ItemsSource="{Binding allpeople}" AlignItems="Center" JustifyContent="Center" AlignContent="Center">
+             
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                        <Frame HeightRequest="200" WidthRequest="300" >
+                            <StackLayout>
+                            <Label Text="{Binding Name}" TextColor="Black" FontSize="Large"/>
+                                <Label Text="{Binding Age}" TextColor="Black" FontSize="Large"/>
+                                <Label Text="{Binding .}" TextColor="Black" FontSize="Large"/>
+                            </StackLayout>
+                        </Frame>
+                    </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+               
+            </FlexLayout>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

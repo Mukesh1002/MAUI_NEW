@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "897301667765",
+    "project_id": "add-firebase-to-app-8354d",
+    "storage_bucket": "add-firebase-to-app-8354d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897301667765:android:ff4adc6023948313fe03fc",
+        "android_client_info": {
+          "package_name": "com.mukeshc.POCforPushNotification"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJW01srKgTO1vD39LGcaENFfGdjzNo0Pc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

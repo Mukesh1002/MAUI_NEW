@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkoutTimers.App.Views.NewStaggeredInterval"
+             Title="New Staggered Interval">
+   <!-- replace flex layout with grid
+        Add, Entry elements for name, repetitions
+    
+    -->
+    <FlexLayout JustifyContent="SpaceBetween" AlignContent="Center" Direction="Column">
+        <Label Text="Name:"/> <!-- add entry -->
+        <Label Text="Repetitions:" />   <!-- add entry -->
+
+        <Label Text="Durations:" />
+        <Border Stroke="Grey" FlexLayout.Grow="1">
+            <CollectionView>
+                
+            </CollectionView>
+        </Border>
+
+        <Button Text="Add Duration"/>
+        <Button Text="Save" /> 
+    </FlexLayout>
+</ContentPage>

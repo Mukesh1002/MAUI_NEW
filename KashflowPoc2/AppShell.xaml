@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="KashFlowPoc2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:KashFlowPoc2"
+    xmlns:views="clr-namespace:KashFlowPoc2.Views"
+    Title="KashFlowPoc2"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutContent>
+        <VerticalStackLayout>
+            <Label 
+                Text="This Is flyoutcontent"
+                Margin="0,40,0,0"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Start">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFlyoutContentTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <BoxView
+                HeightRequest="1"
+                BackgroundColor="Gray"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Center" />
+            <Label 
+                Text="This Is flyoutcontent2"
+                Margin="0,20,0,0"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Start">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFlyoutContentTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <BoxView
+                HeightRequest="1"
+                BackgroundColor="Gray"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Center" />
+            <Label 
+                Text="This Is flyoutcontent2"
+                Margin="0,20,0,0"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Start">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFlyoutContentTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <BoxView
+                HeightRequest="1"
+                BackgroundColor="Gray"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Center" />
+            <Label 
+                Text="This Is flyoutcontent2"
+                Margin="0,20,0,0"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                VerticalOptions="Start">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFlyoutContentTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </Shell.FlyoutContent>
+
+    <TabBar>
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent  ContentTemplate="{DataTemplate views:CashbookPage}" />
+        </Tab>
+        <Tab Title="Accounts" Icon="kpeople">
+            <ShellContent  ContentTemplate="{DataTemplate views:AccountsPage}" />
+        </Tab>
+        <Tab  Icon="kplus">
+            <ShellContent ContentTemplate="{DataTemplate views:TrendsPage}" />
+        </Tab>
+        <Tab Title="Settings" Icon="kapproval">
+            <ShellContent  ContentTemplate="{DataTemplate views:TrendsPage}" />
+        </Tab>
+        <Tab Title="Settings" Icon="loupe">
+            <ShellContent  ContentTemplate="{DataTemplate views:TrendsPage}" />
+        </Tab>
+       
+    </TabBar>
+</Shell>
+

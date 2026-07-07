@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SplitApp.MainPage">
+
+    <ContentPage.Resources>
+        <Color x:Key="primary">#444444</Color>
+        <Color x:Key="light">#d6d6d6</Color>
+        <Color x:Key="sections">#4f98eb</Color>
+    </ContentPage.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height=".3*"></RowDefinition>
+            <RowDefinition Height=".7*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Frame BackgroundColor="{StaticResource primary}" Padding="15" >
+            <Grid RowDefinitions=".1*,.9*" ColumnDefinitions="*,1,*">
+                
+                <Label Grid.ColumnSpan="3" Text="Total Price /Person" TextColor="Cyan" FontAttributes="Bold" HorizontalOptions="Center"></Label>
+
+                <Label x:Name="PerPersonLabel"
+                       Grid.Row="1" Grid.Column="0" Text="$0.00"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="CenterAndExpand"
+                       HorizontalOptions="CenterAndExpand"
+                       />
+                <BoxView Grid.Row="1" Grid.Column="1" Margin="0,10,0,0" BackgroundColor="#adadadad"/>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+                    <FlexLayout Margin="30" Direction="Column">
+                        <Label Text="SubTotal" x:Name="subTotal_label" FontSize="Header"/>
+                        <Label Text="$50.00" x:Name="subTotal"/>
+                        <Label Margin="0,5,0,0" Text="Tip" FontSize="Header"/>
+                        <Label Text="$50.00" x:Name="TipValue"/>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+
+        <Grid Grid.Row="1"
+              Margin="0,20,0,0"
+              ColumnDefinitions=".3*,.7*"
+              RowDefinitions="*,*,*,*">
+
+            <Label Grid.Row="0" Grid.Column="0" Text="Enter Your bill :$" VerticalOptions="Center"/>
+            <Entry Grid.Row="0" x:Name="BillAmount" Grid.Column="1" Placeholder="0.0" VerticalOptions="Center"
+                   BackgroundColor="{StaticResource primary}" Keyboard="Numeric" Completed="BillAmount_Completed" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Choose your tip:" VerticalOptions="Center"/>
+            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="15" Margin="30,0,0,0" >
+                <Button BackgroundColor="{StaticResource sections}" x:Name="tip_10_prcnt"
+                        Clicked="tip_10_prcnt_Clicked"
+                  Text="10%" VerticalOptions="Center" HorizontalOptions="Center"/>
+                <Button BackgroundColor="{StaticResource sections}" x:Name="tip_15_prcnt"
+                        Clicked="tip_15_prcnt_Clicked"
+                  Text="15%" VerticalOptions="Center" HorizontalOptions="Center"/>
+                <Button BackgroundColor="{StaticResource sections}" x:Name="tip_20_prcnt"
+                        Clicked="tip_20_prcnt_Clicked"
+                  Text="20%" VerticalOptions="Center" HorizontalOptions="Center"/>
+            </HorizontalStackLayout>
+
+
+
+            <Label Grid.Row="2" Grid.Column="0" Text="Tip : 0%" VerticalOptions="Center" x:Name="SliderValuelabel"/>
+            <Slider Grid.Row="2" Grid.Column="1" ThumbColor="{StaticResource sections}"
+                    Minimum="0" Maximum="50" ValueChanged="Slider_ValueChanged"
+                    MinimumTrackColor="{StaticResource sections}"/>
+
+
+            <Label Grid.Row="3" Grid.Column="0" Text="Split the Total" VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Grid.Row="3" Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center">
+
+                <Button BackgroundColor="{StaticResource sections}" x:Name="MinusPerson" Clicked="MinusPerson_Clicked"
+                        VerticalOptions="Center" HorizontalOptions="Center" Text="-" HeightRequest="50"
+                        FontSize="Title" WidthRequest="60" />
+                
+                <Label BackgroundColor="{StaticResource primary}" x:Name="Persons" Text="1" FontSize="Title" Margin="-5,0,-5,0" Padding="5,0,0,0"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" HorizontalOptions="Center" VerticalOptions="Center"
+                       WidthRequest="90" HeightRequest="50"/>
+                
+                <Button BackgroundColor="{StaticResource sections}" x:Name="PlusPersons" Clicked="PlusPersons_Clicked"
+                       VerticalOptions="Center" HorizontalOptions="Center" Text="+"  WidthRequest="60" HeightRequest="50"
+                        FontSize="Title" />
+            </HorizontalStackLayout>
+
+
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMI_Caluclator.MVVM.Views.BMI_View"
+             xmlns:sf="clr-namespace:Syncfusion.Maui.Gauges;assembly=Syncfusion.Maui.Gauges"
+             Title="BMI_View">
+
+    <VerticalStackLayout Margin="10">
+        <Label Text="BMI Caluclator" FontSize="Title" HorizontalOptions="Center"/>
+        <Frame>
+            <VerticalStackLayout Spacing="15">
+
+                <Frame>
+                    <VerticalStackLayout>
+                        <Label Text="Height(cm)" FontSize="Title" VerticalOptions="Center"/>
+                        <sf:SfLinearGauge  Interval="25" Minimum="50" Maximum="250">
+                            <sf:SfLinearGauge.MarkerPointers >
+                                <sf:LinearContentPointer x:Name="HeightSlider" IsInteractive="True" Position="Cross" Value="{Binding BMI.Height}">
+                                    <sf:LinearContentPointer.Content>
+                                        <Grid HeightRequest="25" WidthRequest="50">
+                                            <RoundRectangle CornerRadius="5" Fill="Orange"/>
+                                            <Label Text="{Binding Source={x:Reference HeightSlider},Path=Value ,StringFormat='{0:0}' }"
+                                           TextColor="Black"/>
+                                        </Grid>
+                                    </sf:LinearContentPointer.Content>
+                                </sf:LinearContentPointer>
+                            </sf:SfLinearGauge.MarkerPointers>
+
+                        </sf:SfLinearGauge>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame>
+                    <VerticalStackLayout>
+                        <Label Text="Weight(Kg)" FontSize="Title" VerticalOptions="Center"/>
+                        <sf:SfLinearGauge  Interval="25" Minimum="50" Maximum="150">
+                            <sf:SfLinearGauge.MarkerPointers >
+                                <sf:LinearContentPointer x:Name="WeightSlider" IsInteractive="True" Position="Cross" Value="{Binding BMI.Weight}">
+                                    <sf:LinearContentPointer.Content>
+                                        <Grid HeightRequest="25" WidthRequest="50">
+                                            <RoundRectangle CornerRadius="5" Fill="Orange"/>
+                                            <Label Text="{Binding Source={x:Reference WeightSlider},Path=Value ,StringFormat='{0:0}' }"
+                             TextColor="Black"/>
+                                        </Grid>
+                                    </sf:LinearContentPointer.Content>
+                                </sf:LinearContentPointer>
+                            </sf:SfLinearGauge.MarkerPointers>
+
+                        </sf:SfLinearGauge>
+                    </VerticalStackLayout>
+                </Frame>
+
+
+               
+
+                    <sf:SfRadialGauge >
+                        <sf:SfRadialGauge.Axes>
+                            <sf:RadialAxis
+                                Maximum="50"
+                                Minimum="0"
+                                ShowAxisLine="False"
+                                ShowLabels="False"
+                                ShowTicks="False">
+                                <sf:RadialAxis.Ranges>
+                                    <sf:RadialRange
+                                        EndValue="16"
+                                        EndWidth="0.65"
+                                        Fill="#282E5A"
+                                        StartValue="0"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="17"
+                                        EndWidth="0.65"
+                                        Fill="#616FD9"
+                                        StartValue="16"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="18.5"
+                                        EndWidth="0.65"
+                                        Fill="#418B45"
+                                        StartValue="17"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="25"
+                                        EndWidth="0.65"
+                                        Fill="#A9DF51"
+                                        StartValue="18.5"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="30"
+                                        EndWidth="0.65"
+                                        Fill="#F68F30"
+                                        StartValue="25"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="35"
+                                        EndWidth="0.65"
+                                        Fill="#D35E5B"
+                                        StartValue="30"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="40"
+                                        EndWidth="0.65"
+                                        Fill="#c21913"
+                                        StartValue="35"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="50"
+                                        EndWidth="0.65"
+                                        Fill="#690b08"
+                                        StartValue="40"
+                                        StartWidth="0.65"
+                                        WidthUnit="Factor" />
+                                    <sf:RadialRange
+                                        EndValue="99"
+                                        EndWidth="0.15"
+                                        Fill="#4D9b9b9b"
+                                        OffsetUnit="Factor"
+                                        RangeOffset="0.63"
+                                        StartValue="0"
+                                        StartWidth="0.15"
+                                        WidthUnit="Factor" />
+
+
+                                </sf:RadialAxis.Ranges>
+                                <sf:RadialAxis.Pointers>
+                                    <sf:NeedlePointer
+                                        x:Name="pointer"
+                                        KnobRadius="15"
+                                        KnobSizeUnit="Pixel"
+                                        NeedleEndWidth="15"
+                                        NeedleLength="0.6"
+                                        NeedleStartWidth="2"
+                                        Value="{Binding BMI.Result}" />
+                                </sf:RadialAxis.Pointers>
+
+                            </sf:RadialAxis>
+                        </sf:SfRadialGauge.Axes>
+                    </sf:SfRadialGauge>
+             
+
+            </VerticalStackLayout>
+
+
+            
+
+        </Frame>
+    </VerticalStackLayout>
+
+
+
+
+</ContentPage>

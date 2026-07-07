@@ -1,0 +1,126 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JumpList_ScrollBar.JumpList.JumpListView"
+             xmlns:provider="clr-namespace:JumpList_ScrollBar.JumpList"
+             xmlns:controls="clr-namespace:Maui.FreakyControls;assembly=Maui.FreakyControls"
+             xmlns:vm="clr-namespace:JumpList_ScrollBar.JumpList.ViewModels"
+             xmlns:models="clr-namespace:JumpList_ScrollBar.JumpList.Models"
+             Title="JumpListView"
+             x:DataType="vm:JumpListViewModel">
+
+    <AbsoluteLayout>
+
+        <AbsoluteLayout
+            AbsoluteLayout.LayoutBounds="0,0,1,1"
+            AbsoluteLayout.LayoutFlags="All">
+
+            <CollectionView
+                x:Name="ContactList"
+                AbsoluteLayout.LayoutBounds="0,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                ItemsSource="{Binding Customers}"
+                Scrolled="ContactList_Scrolled"
+                VerticalScrollBarVisibility="Never"
+                
+                >
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" SnapPointsType="Mandatory"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Customers">
+                        <VerticalStackLayout>
+                            <Frame BorderColor="Transparent" HeightRequest="86" Padding="15">
+                                <Grid ColumnDefinitions="0.04*, 0.13*, 0.75*">
+
+                                    <Frame  BackgroundColor="YellowGreen"
+                                           WidthRequest="35" HeightRequest="35"
+                                           CornerRadius="17.5"
+                                           Grid.Column="1"
+                                           VerticalOptions="Center"
+                                           HorizontalOptions="Center"
+                                           Padding="0">
+                                        <Label  Text="{Binding FirstLetter}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="Black"
+                                               FontSize="Title"/>
+                                    </Frame>
+                                    <VerticalStackLayout Grid.Column="2" Padding="10"  >
+                                        <Label FontAttributes="Bold"
+                                               FontSize="Medium"
+                                               Text="{Binding CustomerName, Mode=OneTime}"
+                                               TextColor="Black" />
+                                        <Label Text="{Binding Contact_No, Mode=OneTime}"
+                                               TextColor="Black" />
+                                        <BoxView BackgroundColor="Gray" HeightRequest="1" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+               
+            </CollectionView>
+
+        </AbsoluteLayout>
+
+        <AbsoluteLayout
+            AbsoluteLayout.LayoutBounds="1,0.7,0.06,0.9"
+            AbsoluteLayout.LayoutFlags="All" BackgroundColor="Transparent">
+
+            <controls:FreakyJumpList
+                x:Name="JumpList"
+                AbsoluteLayout.LayoutBounds="0.5,0,1,1"
+                AbsoluteLayout.LayoutFlags="All"
+                AlphabetProvider="{x:Static provider:JumpListView.AlphabetProvider}"
+                CharacterColor="{StaticResource Primary}"
+                HasHapticFeedback="True"
+                IsVisible="True"
+                SelectedCharacterChanged="SkiaJumpList_OnSelectedCharacterChanged"
+                Touch="JumpList_OnTouch"
+                SelectedCharacterColor="Black" />
+
+            <BoxView
+                x:Name="ScrollThumb"
+                Color="Gray"
+                BackgroundColor="Transparent"
+                HeightRequest="80"
+                WidthRequest="6"
+                IsVisible="False"
+                CornerRadius="50"
+                AbsoluteLayout.LayoutBounds="0.5,0.6,1,0.5"
+                AbsoluteLayout.LayoutFlags="XProportional">
+                <BoxView.GestureRecognizers>
+                    <PanGestureRecognizer PanUpdated="OnPanUpdated" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border 
+                x:Name="jumplistIdentifier"
+                AbsoluteLayout.LayoutBounds="-0.9,0,0,0.1" 
+                Margin="0,0,0,100"
+                AbsoluteLayout.LayoutFlags="All"
+                BackgroundColor="#1c69b7"
+                HeightRequest="60"
+                IsVisible="False"
+                Opacity="1"
+                Scale="0.9"
+                Stroke="#1c69b7"
+                WidthRequest="60">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30,30,30,0" />
+                </Border.StrokeShape>
+                <Label HorizontalOptions="Center"
+                       Text="{Binding SelectedCharacter, Source={x:Reference JumpList}}"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+            </Border>
+        </AbsoluteLayout>
+    </AbsoluteLayout>
+    
+    
+    
+</ContentPage>

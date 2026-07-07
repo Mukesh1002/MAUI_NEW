@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Flyout_MainMenu.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Flyout_MainMenu"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Flyout_MainMenu">
+
+    
+    
+    
+    <!-- Main flyout header -->
+    <Shell.FlyoutHeader>
+        <StackLayout BackgroundColor="LightBlue" Padding="10">
+            <Image Source="profile_image.png" HeightRequest="80" WidthRequest="80" Aspect="AspectFill"/>
+            <Label Text="Hello, Dave" FontSize="Large"/>
+        </StackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- Flyout items -->
+    <FlyoutItem Title="Sales">
+        <ShellContent
+        ContentTemplate="{DataTemplate local:MainPage}"
+            />
+    </FlyoutItem>
+
+    <!-- Purchases with nested items -->
+    <FlyoutItem Title="Purchases">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+        <Tab Title="Purchase Invoices">
+            <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+        </Tab>
+        <Tab Title="Mileage">
+            <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+        </Tab>
+    </FlyoutItem>
+
+    <!-- Other Flyout items -->
+    <FlyoutItem Title="Banking">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    <FlyoutItem Title="Reports">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    <FlyoutItem Title="Mileage">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    
+    <FlyoutItem Title="Journals">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    <FlyoutItem Title="Taxes">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    
+    <FlyoutItem Title="Receiving Payments">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    
+    <FlyoutItem Title="Connections">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    
+    <FlyoutItem Title="Help and FAQ's">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+    
+    
+    <FlyoutItem Title="Settings">
+        <ShellContent
+  ContentTemplate="{DataTemplate local:MainPage}"
+      />
+    </FlyoutItem>
+</Shell>

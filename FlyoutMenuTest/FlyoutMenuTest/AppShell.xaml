@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FlyoutMenuTest.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:FlyoutMenuTest.views"
+    xmlns:local="clr-namespace:FlyoutMenuTest"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#F7F8FA"
+    Title="FlyoutMenuTest">
+
+    <!-- Flyout Header -->
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="68" ColumnDefinitions=".02*,.1*,.7*" BackgroundColor="#F7F8FA">
+                <Image Grid.ColumnSpan="3" Aspect="Fill" Source="header" />
+                <Image Source="profilepic" Grid.Column="1" HeightRequest="30" Margin="0,0,2,0" />
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <!-- ItemTemplate for all Flyouts -->
+
+    
+
+    
+
+    <Shell.ItemTemplate >
+        <DataTemplate >
+            <StackLayout BackgroundColor="#F7F8FA" Spacing="4" Padding="0,4,0,0">
+                <Grid ColumnDefinitions="0.01*,0.08*,0.8*,0.15*" Margin="0,2,0,0" ColumnSpacing="10" VerticalOptions="Center" HeightRequest="53">
+                    <Grid.BackgroundColor>
+                        <AppThemeBinding Light="White" Dark="#333333"  />
+                    </Grid.BackgroundColor>
+                    <BoxView Grid.Column="0" BackgroundColor="{Binding StyleId}"   />
+                    <Image WidthRequest="19" Grid.Column="1" VerticalOptions="Center" Source="{Binding Icon}" />
+                    <Label Grid.Column="2" Text="{Binding Title}" VerticalOptions="Center"  FontAttributes="Bold" FontSize="16" TextColor="#1b69b9">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer 
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type local:AppShellViwModel}}, Path=ToggleDynamicMenuItemsCommand}" 
+                        CommandParameter="{Binding Title}" />
+                        </Label.GestureRecognizers>
+                        <Label.Margin>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="iOS" Value="0,9,0,0" />
+                                <On Platform="Android" Value="0,4,0,0" />
+                            </OnPlatform>
+                        </Label.Margin>
+                    </Label>
+                    <ImageButton  Grid.Column="3" WidthRequest="20" VerticalOptions="Center" Source="{Binding ClassId}" Aspect="Center"
+                               Command="{Binding Source={RelativeSource AncestorType={x:Type local:AppShellViwModel}}, Path=ToggleDynamicMenuItemsCommand}" 
+                                CommandParameter="{Binding Title}" />
+                </Grid>
+            </StackLayout>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="0.01*,0.1*,0.8*,0.1*" >
+                <BoxView BackgroundColor="#1b69b9" Grid.Column="0"/>
+                <Grid Grid.Column="2" Margin="9,0,0,0" >
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Title}" FontAttributes="Bold" Margin="0,8,0,8" FontSize="Small" HeightRequest="23">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer 
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:AppShellViwModel}}, Path=TapCommand}" 
+                            CommandParameter="{Binding Title}" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <Shell.FlyoutFooterTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="80"  Padding="20,0,0,0" ColumnDefinitions=".2*,.03*,.8*" ColumnSpacing="8" >
+                <Grid.BackgroundColor>
+                    <AppThemeBinding Light="#F7F8FA" Dark="#222222" />
+                </Grid.BackgroundColor>
+                <Image Grid.Column="0" HeightRequest="34" BackgroundColor="White" WidthRequest="73"  Source="irislogo"/>
+                <Image Grid.Column="1" HeightRequest="24"   Source="lineinmiddle"/>
+                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                    <Label Text="Elements"></Label>
+                    <Label Text="Bookkeeping"></Label>
+                </VerticalStackLayout>
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutFooterTemplate>
+
+</Shell>

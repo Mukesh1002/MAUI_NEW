@@ -1,0 +1,11 @@
+﻿<linker>
+	<assembly fullname="Firebase.Core">
+		<type fullname="*" />
+	</assembly>
+	<assembly fullname="Firebase.Analytics">
+		<type fullname="*" />
+	</assembly>
+	<assembly fullname="System">
+		<type fullname="Swift.*" />
+	</assembly>
+</linker>

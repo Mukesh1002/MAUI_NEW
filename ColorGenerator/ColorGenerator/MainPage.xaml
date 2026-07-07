@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ColorGenerator.MainPage">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#ab3527</Color>
+        <Color x:Key="Secondary">#775752</Color>
+        <Color x:Key="Third">#705c2e</Color>
+    </ContentPage.Resources>
+
+    <Grid x:Name="container" BackgroundColor="Black">
+    <Frame Margin="10,0,10,0" BackgroundColor="White" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="10">
+            <Label x:Name="heading" Text="Color Generator" HorizontalOptions="Center" FontSize="Large"></Label>
+
+            <Label x:Name="redlabel" Text="Red :"></Label>
+
+            <Slider x:Name="redslider"
+            ThumbColor="{StaticResource Primary}"
+            MinimumTrackColor="{StaticResource Secondary}"
+            MaximumTrackColor="{StaticResource Third}"
+                    Minimum="0"
+                    ValueChanged="redslider_ValueChanged">
+            </Slider>
+
+            <Label x:Name="greenlabel" Text="Green :"></Label>
+
+            <Slider x:Name="greenslider"
+              ThumbColor="{StaticResource Primary}"
+              MinimumTrackColor="{StaticResource Secondary}"
+              MaximumTrackColor="{StaticResource Third}"
+                    ValueChanged="greenslider_ValueChanged">
+            </Slider>
+
+            <Label x:Name="bluelabel" Text="Blue :"></Label>
+
+            <Slider x:Name="blueslider"
+             ThumbColor="{StaticResource Primary}"
+             MinimumTrackColor="{StaticResource Secondary}"
+             MaximumTrackColor="{StaticResource Third}"
+                    ValueChanged="blueslider_ValueChanged">
+            </Slider>
+
+            <Frame HorizontalOptions="Center" Padding="15,8,15,8">
+                <HorizontalStackLayout Spacing="10">
+                <Label x:Name="hexvalue" Text="#000000" VerticalOptions="Center"></Label>
+                    <ImageButton x:Name="copybtn" Source="copy" HeightRequest="25" WidthRequest="25" Clicked="copybtn_Clicked"></ImageButton>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Button x:Name="rndmbtn" Text="Generate random Color" Margin="5" BackgroundColor="{StaticResource Primary}" Clicked="rndmbtn_Clicked"></Button>
+        </VerticalStackLayout>
+    </Frame>
+</Grid>
+
+</ContentPage>

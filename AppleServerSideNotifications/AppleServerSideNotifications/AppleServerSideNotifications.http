@@ -1,0 +1,6 @@
+@AppleServerSideNotifications_HostAddress = http://localhost:5277
+
+GET {{AppleServerSideNotifications_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<the49:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:the49="clr-namespace:The49.Maui.BottomSheet;assembly=The49.Maui.BottomSheet"
+                   x:Class="KashFlowPoc2.Views.BottomSheetContent" BackgroundColor="White">
+
+    <the49:BottomSheet.Detents>
+        <the49:RatioDetent Ratio="0.65" />
+    </the49:BottomSheet.Detents>
+    <AbsoluteLayout>
+        <VerticalStackLayout Padding="20"
+                             AbsoluteLayout.LayoutFlags="All"
+                             AbsoluteLayout.LayoutBounds="0,0,1,1">
+            <!--<Label Text="Quick Add Options" 
+                   FontSize="24"
+                   HorizontalOptions="Center" />-->
+
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New sales invoice"
+                        FontSize="18"
+                        Clicked="OnOptionSelected"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New expense"
+                        FontSize="18"
+                        Clicked="OnOptionSelected"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New purchase invoice"
+                        FontSize="18"
+                        Clicked="OnOptionSelected"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New customer"
+                        FontSize="18"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New supplier"
+                        FontSize="18"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New quote"
+                        FontSize="18"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+            <Grid>
+                <Image Source="purchasek.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Start"/>
+                <Button Text="New purchase order"
+                        FontSize="18"
+                        TextColor="Blue"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        ContentLayout="Left, 10"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <ImageButton Source="cross.png"
+                     HorizontalOptions="Center"
+                     VerticalOptions="End"
+                     Clicked="OnCloseButtonClicked"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     AbsoluteLayout.LayoutBounds="0.5,1,AutoSize,AutoSize"/>
+    </AbsoluteLayout>
+</the49:BottomSheet>
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<the49:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:the49="clr-namespace:The49.Maui.BottomSheet;assembly=The49.Maui.BottomSheet"
+                   x:Class="KashFlowPoc2.Views.BottomSheetContent" BackgroundColor="White">
+
+    <the49:BottomSheet.Detents>
+        <the49:RatioDetent Ratio="0.65" />
+    </the49:BottomSheet.Detents>
+    <AbsoluteLayout>
+        <VerticalStackLayout Padding="20"
+                             AbsoluteLayout.LayoutFlags="All"
+                             AbsoluteLayout.LayoutBounds="0,0,1,1">
+            --><!--<Label Text="Quick Add Options" 
+                   FontSize="24"
+                   HorizontalOptions="Center" />--><!--
+
+            <Button Text="New sales invoice"
+                    FontSize="18"
+                    Clicked="OnOptionSelected"
+                    TextColor="LightBlue"
+                    BackgroundColor="Transparent"/>
+            <Button Text="New expense"
+                    FontSize="18"
+                    Clicked="OnOptionSelected"
+                                       TextColor="LightBlue"
+BackgroundColor="Transparent"/>
+            <Button Text="New purchase invoice"
+                    FontSize="18"
+                    Clicked="OnOptionSelected"
+                     TextColor="LightBlue"
+ BackgroundColor="Transparent"/>
+            <Button Text="New customer"
+                    FontSize="18"
+                    TextColor="LightBlue"
+ BackgroundColor="Transparent"/>
+            <Button Text="New supplier"
+                    FontSize="18"
+                   TextColor="LightBlue"
+ BackgroundColor="Transparent"/>
+            <Button Text="New quote"
+                    FontSize="18"
+                     TextColor="LightBlue"
+ BackgroundColor="Transparent"/>
+            <Button Text="New purchase order"
+                    FontSize="18"
+                   TextColor="LightBlue"
+ BackgroundColor="Transparent"/>
+        </VerticalStackLayout>
+
+        <ImageButton Source="cross.png"
+                     HorizontalOptions="Center"
+                     VerticalOptions="End"
+                     Clicked="OnCloseButtonClicked"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     AbsoluteLayout.LayoutBounds="0.5,1,AutoSize,AutoSize"/>
+    </AbsoluteLayout>
+</the49:BottomSheet>-->
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<the49:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:the49="clr-namespace:The49.Maui.BottomSheet;assembly=The49.Maui.BottomSheet"
+                   x:Class="KashFlowPoc2.Views.BottomSheetContent" BackgroundColor="White">
+
+    <the49:BottomSheet.Detents>
+        --><!-- Stop at the height of the screen -->
+    <!--<the49:FullscreenDetent />-->
+    <!-- Stop at the height of the page content -->
+    <!--<the49:ContentDetent />-->
+    <!-- Stop at 120dp -->
+    <!--<the49:HeightDetent Height="120" />-->
+    <!-- Stop at 45% of the screen height --><!--
+    <the49:RatioDetent Ratio="0.65" />
+    --><!-- Stop at the height of the divider view --><!--
+    <the49:AnchorDetent Anchor="{x:Reference divider}" />--><!--
+    </the49:BottomSheet.Detents>
+    <AbsoluteLayout>
+        <VerticalStackLayout Padding="20"
+                             AbsoluteLayout.LayoutFlags="All"
+                             AbsoluteLayout.LayoutBounds="0,0,1,1">
+            <Label Text="This is the bottom sheet content." 
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+           
+            <Label Text="New sales invoice" 
+       FontSize="24"
+       HorizontalOptions="Center" />
+            <Label Text="New expense." 
+       FontSize="24"
+       HorizontalOptions="Center" />
+            <Label Text="
+New purchase invoice." 
+       FontSize="24"
+       HorizontalOptions="Center" />
+            <Label Text="
+New customer." 
+       FontSize="24"
+       HorizontalOptions="Center" />
+            <Label Text="
+New supplier" 
+       FontSize="24"
+       HorizontalOptions="Center" />
+            <Label Text="New quote." 
+       FontSize="24"
+       HorizontalOptions="Center" />
+
+            <Label Text="New purchase order" 
+FontSize="24"
+HorizontalOptions="Center" />
+
+          
+
+
+        </VerticalStackLayout>
+
+        <ImageButton Source="cross.png"
+                     HorizontalOptions="Center"
+                     VerticalOptions="End"
+                     Clicked="OnCloseButtonClicked"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     AbsoluteLayout.LayoutBounds="0.5,1,AutoSize,AutoSize"/>
+    </AbsoluteLayout>
+</the49:BottomSheet>-->

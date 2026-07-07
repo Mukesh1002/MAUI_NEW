@@ -1,0 +1,23 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:KashflowPoc2"
+             x:Class="KashflowPoc2.App">
+    <Application.Resources>
+        <Style TargetType="FlyoutItem">
+            <Setter Property="Shell.BackgroundColor" Value="White"/>
+            <Setter Property="Shell.ForegroundColor" Value="Blue"/>
+        </Style>
+        <Style TargetType="TabBar">
+            <Setter Property="Shell.BackgroundColor" Value="White"/>
+            <Setter Property="Shell.ForegroundColor" Value="Blue"/>
+        </Style>
+       
+        <ResourceDictionary>
+            <FileImageSource x:Key="CashbookIcon" File="Resources/Images/Mman.png" />
+            <FileImageSource x:Key="TrendsIcon" File="Resources/Images/Mman.png" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+
+

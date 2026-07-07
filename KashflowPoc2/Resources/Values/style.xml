@@ -1,0 +1,7 @@
+﻿<resources>
+  <!-- Custom style for BottomNavigationView -->
+  <style name="CustomBottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
+    <item name="itemIconSize">300dp</item>
+    <!-- Set the desired size -->
+  </style>
+</resources>

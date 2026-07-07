@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="WorkOutApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:WorkOutApp"
+    xmlns:myviews="clr-namespace:WorkoutTimers.App.Views"
+    Shell.FlyoutBehavior="{OnIdiom Phone=Flyout , Default=Locked }"
+    Title="WorkOutApp">
+
+
+
+
+    <ShellContent
+        Title="Regular"
+        ContentTemplate="{DataTemplate myviews:RegularIntervals}"
+        Route="RegularIntervals" />
+
+    <ShellContent
+        Title="Staggered"
+        ContentTemplate="{DataTemplate myviews:StaggeredIntervals}"
+        Route="StaggeredIntervals" />
+
+    <ShellContent
+     Title="RunInterval"
+     ContentTemplate="{DataTemplate myviews:RunInterval}"
+     Route="RunInterval" />
+
+
+    <ShellContent
+    Title="MyTask"
+    ContentTemplate="{DataTemplate myviews:MyTask}"
+    Route="MyTask" />
+
+
+    <Tab Title="TaskPage">
+        <ShellContent
+            Title="MyTask"
+            ContentTemplate="{DataTemplate myviews:MyTask}"
+            Route="MyTask" />
+    </Tab>
+
+    <ContentPage Title="Content">
+        <Button Text="Navigate to MyTask Page" Command="{Binding MyTaskPageNavigationCommand}" HeightRequest="50" />
+    </ContentPage>
+
+
+
+
+    <MenuItem Text="Settings" Command="{Binding NavigateToSettingsCommand}"/>
+
+</Shell>
